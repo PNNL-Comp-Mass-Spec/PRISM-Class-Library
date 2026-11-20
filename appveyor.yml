@@ -23,8 +23,3 @@ artifacts:
 - path: PRISM\bin\Release\PRISM-Library*.nupkg
 - path: PRISMDatabaseUtils\bin\Release\PRISM-DatabaseUtils*.nupkg
 - path: PRISMWin\bin\Release\PRISMWin-Library*.nupkg
-deploy:
-- provider: NuGet
-  api_key:
-    secure: LJJRNR7AQCZxrg67xuFIf1e0ZA90/4Nm6Uay6LIU6dRItqxs4J/J59Ju/80xErp+
-  skip_symbols: true
