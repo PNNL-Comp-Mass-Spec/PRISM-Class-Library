@@ -1238,8 +1238,9 @@ namespace PRISMTest
         [Test]
         public void TestPostgresNotice1()
         {
-            var trace = @"PL/pgSQL function add_update_dataset(text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,integer,text,text,text,boolean,text,text,boolean,text,text) line 878 at RAISE
-SQL statement ""CALL public.add_update_dataset (
+            var trace = """
+PL/pgSQL function add_update_dataset(text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,integer,text,text,text,boolean,text,text,boolean,text,text) line 878 at RAISE
+SQL statement "CALL public.add_update_dataset (
             _datasetName           => _datasetName,
             _experimentName        => _experimentName,
             _operatorUsername      => _operatorUsername,
@@ -1266,8 +1267,9 @@ SQL statement ""CALL public.add_update_dataset (
             _logDebugMessages      => _logDebugMessages,
             _message               => _message,      -- Output
             _returnCode            => _returnCode    -- Output
-           )""
-PL/pgSQL function add_new_dataset(text,text,text,text,boolean) line 418 at CALL";
+           )"
+PL/pgSQL function add_new_dataset(text,text,text,text,boolean) line 418 at CALL
+""";
 
             Console.WriteLine("Stack trace only:");
             Console.WriteLine(PRISMDatabaseUtils.PostgreSQL.PostgresDBTools.CleanUpPostgresStacktrace(trace));
@@ -1297,17 +1299,18 @@ PL/pgSQL function add_new_dataset(text,text,text,text,boolean) line 418 at CALL"
         {
             // ReSharper disable once StringLiteralTypo
 
-            var trace = @"PL/pgSQL function lookup_instrument_run_info_from_experiment_sample_prep(text,text,text,text,text,text,text) line 58 at RAISE
-SQL statement ""CALL public.lookup_instrument_run_info_from_experiment_sample_prep (
+            var trace = """
+PL/pgSQL function lookup_instrument_run_info_from_experiment_sample_prep(text,text,text,text,text,text,text) line 58 at RAISE
+SQL statement "CALL public.lookup_instrument_run_info_from_experiment_sample_prep (
                             _experimentName,
                             _instrumentGroup    => _instrumentGroup,    -- Output
                             _datasetType        => _msType,             -- Output
                             _instrumentSettings => _instrumentSettings, -- Output
                             _separationGroup    => _separationGroup,    -- Output
                             _message            => _msg,                -- Output
-                            _returnCode         => _returnCode)""
+                            _returnCode         => _returnCode)"
 PL/pgSQL function add_update_requested_run(text,text,text,text,text,text,text,text,text,text,text,integer,integer,integer,text,text,text,text,text,text,text,boolean,boolean,text,text,text,text,integer,boolean,integer,text,text,text) line 534 at CALL
-SQL statement ""CALL public.add_update_requested_run (
+SQL statement "CALL public.add_update_requested_run (
                                             _requestName => _requestName,
                                             _experimentName => _experimentName,
                                             _requesterUsername => _operatorUsername,
@@ -1340,9 +1343,9 @@ SQL statement ""CALL public.add_update_requested_run (
                                             _request => _requestID,                                 -- Output
                                             _resolvedInstrumentInfo => _resolvedInstrumentInfo,     -- Output
                                             _message => _message,                                   -- Output
-                                            _returnCode => _returnCode)""
+                                            _returnCode => _returnCode)"
 PL/pgSQL function add_update_dataset(text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,integer,text,text,text,boolean,text,text,boolean,text,text) line 1198 at CALL
-SQL statement ""CALL public.add_update_dataset (
+SQL statement "CALL public.add_update_dataset (
             _datasetName           => _datasetName,
             _experimentName        => _experimentName,
             _operatorUsername      => _operatorUsername,
@@ -1369,8 +1372,9 @@ SQL statement ""CALL public.add_update_dataset (
             _logDebugMessages      => _logDebugMessages,
             _message               => _message,      -- Output
             _returnCode            => _returnCode    -- Output
-           )""
-PL/pgSQL function add_new_dataset(text,text,text,text,boolean) line 418 at CALL";
+           )"
+PL/pgSQL function add_new_dataset(text,text,text,text,boolean) line 418 at CALL
+""";
 
             Console.WriteLine("Stack trace only:");
             Console.WriteLine(PRISMDatabaseUtils.PostgreSQL.PostgresDBTools.CleanUpPostgresStacktrace(trace));
