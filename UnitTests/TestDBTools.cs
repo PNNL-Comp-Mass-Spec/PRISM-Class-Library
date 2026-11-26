@@ -200,7 +200,7 @@ namespace PRISMTest
             TestAddParameter(connectionString, parameters);
         }
 
-        public void TestAddParameter(string connectionString, List<KeyValuePair<string, SqlType>> parameters)
+        private void TestAddParameter(string connectionString, List<KeyValuePair<string, SqlType>> parameters)
         {
             var dbTools = DbToolsFactory.GetDBTools(connectionString, debugMode: true);
 
@@ -240,7 +240,7 @@ namespace PRISMTest
             TestAddPgSqlParameter(connectionString, parameters);
         }
 
-        public void TestAddPgSqlParameter(string connectionString, List<KeyValuePair<string, SqlType>> parameters)
+        private void TestAddPgSqlParameter(string connectionString, List<KeyValuePair<string, SqlType>> parameters)
         {
             var dbTools = DbToolsFactory.GetDBTools(connectionString, debugMode: true);
 
@@ -897,7 +897,7 @@ namespace PRISMTest
             TestGetRecentLogEntries(connectionString, rowCountToRetrieve, iterations, specifyColumnNames);
         }
 
-        public void TestGetRecentLogEntries(string connectionString, int rowCountToRetrieve, int iterations, bool specifyColumnNames)
+        private void TestGetRecentLogEntries(string connectionString, int rowCountToRetrieve, int iterations, bool specifyColumnNames)
         {
             var dbTools = DbToolsFactory.GetDBTools(connectionString, debugMode: true);
 
@@ -984,7 +984,7 @@ namespace PRISMTest
         [Category("DatabaseIntegrated")]
         public void TestGetTableRowCountSqlServer(string server, string database, string tableName)
         {
-            var connectionString = TestDBTools.GetConnectionStringSqlServer(server, database, "Integrated", string.Empty);
+            var connectionString = GetConnectionStringSqlServer(server, database, "Integrated", string.Empty);
             TestGetTableRowCount(connectionString, tableName);
         }
 
@@ -992,11 +992,12 @@ namespace PRISMTest
         [Category("DatabaseNamedUser")]
         public void TestGetTableRowCountPostgres(string server, string database, string tableName)
         {
-            var connectionString = TestDBTools.GetConnectionStringPostgres(server, database, DMS_READER, DMS_READER_PASSWORD);
+            var connectionString = GetConnectionStringPostgres(server, database, DMS_READER, DMS_READER_PASSWORD);
             TestGetTableRowCount(connectionString, tableName);
         }
 
-        public void TestGetTableRowCount(string connectionString, string tableName)
+
+        private void TestGetTableRowCount(string connectionString, string tableName)
         {
             var dbTools = DbToolsFactory.GetDBTools(connectionString, debugMode: true);
 

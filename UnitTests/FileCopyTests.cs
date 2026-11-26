@@ -275,7 +275,7 @@ namespace PRISMTest
             GetDriveFreeSpaceForFile(targetFilePath, reportFreeSpaceAvailableToUser);
         }
 
-        public void GetDriveFreeSpaceForFile(string targetFilePath, bool reportFreeSpaceAvailableToUser)
+        private void GetDriveFreeSpaceForFile(string targetFilePath, bool reportFreeSpaceAvailableToUser)
         {
             var success = PRISMWin.DiskInfo.GetDiskFreeSpace(targetFilePath, out var freeSpaceBytes, out var errorMessage, reportFreeSpaceAvailableToUser);
 
@@ -318,7 +318,7 @@ namespace PRISMTest
             ValidateFreeDiskSpace(targetFilePath, minimumFreeSpaceMB);
         }
 
-        public void ValidateFreeDiskSpace(string targetFilePath, long minimumFreeSpaceMB)
+        private void ValidateFreeDiskSpace(string targetFilePath, long minimumFreeSpaceMB)
         {
             var success = PRISMWin.DiskInfo.GetDiskFreeSpace(targetFilePath, out var currentDiskFreeSpaceBytes, out var errorMessage);
 
