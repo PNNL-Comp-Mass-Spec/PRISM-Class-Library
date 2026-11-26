@@ -14,7 +14,7 @@ namespace PRISMTest
     [TestFixture]
     public class TestDBTools
     {
-        // Ignore Spelling: acq, Citext, Desc, dms, dmsreader, Gigasax, mgrs, Num
+        // Ignore Spelling: acq, Citext, Desc, dms, dmsreader, Gigasax, mgrs, na, Num
         // Ignore Spelling: pgpass, Postgres, PostgreSQL, Proto, Sql, Timestamp, Username, yyyy-MM-dd hh:mm tt
 
         public const string DMS_READER = "dmsreader";
@@ -101,13 +101,13 @@ namespace PRISMTest
 
             Console.WriteLine("Validating {0} {1}, side count {2}, perimeter {3}", color, shape, sides, perimeter);
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
                 Assert.That(shape, Is.EqualTo("Square"), "Shape name mismatch");
                 Assert.That(sides, Is.EqualTo(4), "Side count mismatch");
                 Assert.That(color, Is.EqualTo("Yellow"), "Color mismatch");
                 Assert.That(perimeter, Is.EqualTo(16), "Perimeter mismatch");
-            });
+            }
         }
 
         /// <summary>
@@ -138,13 +138,13 @@ namespace PRISMTest
 
             Console.WriteLine("Validating {0} {1}, side count {2}, perimeter {3}", color, shape, sides, perimeter);
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
                 Assert.That(shape, Is.EqualTo("Square"), "Shape name mismatch");
                 Assert.That(sides, Is.EqualTo(4), "Side count mismatch");
                 Assert.That(color, Is.EqualTo("Yellow"), "Color mismatch");
                 Assert.That(perimeter, Is.EqualTo(16), "Perimeter mismatch");
-            });
+            }
         }
 
         [TestCase("Data Source=gigasax;Initial Catalog=DMS5;integrated security=SSPI", DbServerTypes.MSSQLServer)]
@@ -159,6 +159,9 @@ namespace PRISMTest
         {
             var dbTools = DbToolsFactory.GetDBTools(connectionString);
 
+#pragma warning disable IDE0079 // Remove unnecessary suppression
+#pragma warning disable NUnit2007 // The actual value should not be a constant
+
             if (dbTools.DbServerType == DbServerTypes.PostgreSQL)
             {
                 Console.WriteLine("Connection string was interpreted as PostgreSQL");
@@ -172,6 +175,9 @@ namespace PRISMTest
                 Assert.That(DbServerTypes.MSSQLServer, Is.EqualTo(expectedServerType));
                 return;
             }
+
+#pragma warning restore NUnit2007 // The actual value should not be a constant
+#pragma warning restore IDE0079 // Remove unnecessary suppression
 
             Assert.Fail("The dbTools instance returned by DbToolsFactory.GetDBTool is not a recognized class");
         }
@@ -467,12 +473,12 @@ namespace PRISMTest
 
             var success = dbTools.GetQueryResults(spCmd, out var queryResults, 1);
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
                 Assert.That(success, Is.True, "GetQueryResults returned false");
 
                 Assert.That(queryResults, Is.Not.Empty, $"Row count in {tableName} should be non-zero, but was not");
-            });
+            }
 
             var columnMapping = dbTools.GetColumnMapping(columnNames);
 
@@ -772,11 +778,11 @@ namespace PRISMTest
 
             var emptyHeaderListB = DataTableUtils.GetExpectedHeaderLine(columnNamesByIdentifier, new List<TestTableColumnNames>(), "  ");
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
                 Assert.That(emptyHeaderListA, Is.Empty);
                 Assert.That(emptyHeaderListB, Is.Empty);
-            });
+            }
 
             Console.WriteLine("Header lines were empty, as expected");
         }
@@ -830,12 +836,12 @@ namespace PRISMTest
 
             Console.WriteLine();
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
                 Assert.That(success, Is.True, "GetQueryResults returned false");
 
                 Assert.That(queryResults, Is.Not.Empty, "Row count should be non-zero, but was not");
-            });
+            }
 
             var expectedNames = expectedColumnNames.Split(',');
 
@@ -947,12 +953,12 @@ namespace PRISMTest
 
                 var success = dbTools.GetQueryResults(spCmd, out var queryResults, out var columnNames, 1);
 
-                Assert.Multiple(() =>
+                using (Assert.EnterMultipleScope())
                 {
                     Assert.That(success, Is.True, "GetQueryResults returned false");
 
                     Assert.That(queryResults, Is.Not.Empty, $"Row count in {tableName} should be non-zero, but was not");
-                });
+                }
 
                 Console.WriteLine("{0} most recent entries in table {1}:", queryResults.Count, tableName);
                 ShowRowsFromTLogEntries(queryResults, columnNames);
@@ -965,6 +971,9 @@ namespace PRISMTest
                 Console.WriteLine();
             }
         }
+
+#pragma warning disable IDE0079 // Remove unnecessary suppression
+#pragma warning disable NUnit1028 // The non-test method is public
 
         public static void ShowRowsFromTLogEntries(List<List<string>> results, List<string> columnNames)
         {
@@ -996,6 +1005,8 @@ namespace PRISMTest
             TestGetTableRowCount(connectionString, tableName);
         }
 
+#pragma warning restore NUnit1028 // The non-test method is public
+#pragma warning restore IDE0079 // Remove unnecessary suppression
 
         private void TestGetTableRowCount(string connectionString, string tableName)
         {
@@ -1097,7 +1108,7 @@ namespace PRISMTest
 
             var expectedValues = expectedValueList.Split(',');
 
-            Assert.That(results.Count, Is.EqualTo(expectedRowCount), "RowCount mismatch");
+            Assert.That(results, Has.Count.EqualTo(expectedRowCount), "RowCount mismatch");
 
             if (expectedRowCount < 1)
             {
@@ -1174,7 +1185,7 @@ namespace PRISMTest
                 return;
             }
 
-            Assert.That(results.Count, Is.EqualTo(expectedRowCount), "RowCount mismatch");
+            Assert.That(results, Has.Count.EqualTo(expectedRowCount), "RowCount mismatch");
 
             if (expectedRowCount < 1)
             {
@@ -1195,6 +1206,9 @@ namespace PRISMTest
 
             Console.WriteLine("Rows returned: " + results.Count);
         }
+
+#pragma warning disable IDE0079 // Remove unnecessary suppression
+#pragma warning disable NUnit1028 // The non-test method is public
 
         /// <summary>
         /// Get a PostgreSQL compatible connection string
@@ -1236,6 +1250,9 @@ namespace PRISMTest
             return string.Format("Data Source={0};Initial Catalog={1};User={2};Password={3};Encrypt=False", server, database, user, password);
         }
 
+#pragma warning restore NUnit1028 // The non-test method is public
+#pragma warning restore IDE0079 // Remove unnecessary suppression
+
         [Test]
         public void TestPostgresNotice1()
         {
@@ -1276,9 +1293,9 @@ PL/pgSQL function add_new_dataset(text,text,text,text,boolean) line 418 at CALL
             Console.WriteLine(PRISMDatabaseUtils.PostgreSQL.PostgresDBTools.CleanUpPostgresStacktrace(trace));
             Console.WriteLine();
 
-            var notice = new PostgresNotice("Setting the dataset comment to an empty string since it matches the requested run comment", "INFO", "info", "00000", where: trace, line: "3909", routine: "exec_stmt_raise", file: "pl_exec.c");
-            var notice2 = new PostgresNotice("Setting the dataset comment to an empty string since it matches the requested run comment", "TEST", "test", "00000", where: trace, line: "3909", routine: "exec_stmt_raise", file: "pl_exec.c");
-            var notice3 = new PostgresNotice("Setting the dataset comment to an empty string since it matches the requested run comment", "NOTICE", "notice", "00000", where: trace, line: "3909", routine: "exec_stmt_raise", file: "pl_exec.c");
+            var notice = new PostgresNotice("Setting the dataset comment to an empty string since it matches the requested run comment", "INFO", "info", "00000", where: trace, file: "pl_exec.c", line: "3909", routine: "exec_stmt_raise");
+            var notice2 = new PostgresNotice("Setting the dataset comment to an empty string since it matches the requested run comment", "TEST", "test", "00000", where: trace, file: "pl_exec.c", line: "3909", routine: "exec_stmt_raise");
+            var notice3 = new PostgresNotice("Setting the dataset comment to an empty string since it matches the requested run comment", "NOTICE", "notice", "00000", where: trace, file: "pl_exec.c", line: "3909", routine: "exec_stmt_raise");
 
             var formatted = PRISMDatabaseUtils.PostgreSQL.PostgresDBTools.FormatNoticeMessage(notice, false);
             Console.WriteLine("Formatted normal:");
@@ -1381,7 +1398,7 @@ PL/pgSQL function add_new_dataset(text,text,text,text,boolean) line 418 at CALL
             Console.WriteLine(PRISMDatabaseUtils.PostgreSQL.PostgresDBTools.CleanUpPostgresStacktrace(trace));
             Console.WriteLine();
 
-            var notice = new PostgresNotice("Experiment does not exist: Blank", "WARNING", "warning", "01000", where: trace, line: "3909", routine: "exec_stmt_raise", file: "pl_exec.c");
+            var notice = new PostgresNotice("Experiment does not exist: Blank", "WARNING", "warning", "01000", where: trace, file: "pl_exec.c", line: "3909", routine: "exec_stmt_raise");
 
             var formatted = PRISMDatabaseUtils.PostgreSQL.PostgresDBTools.FormatNoticeMessage(notice, false);
             Console.WriteLine("Formatted normal:");

@@ -232,13 +232,13 @@ namespace PRISMTest
 
             // Compare file modification times
             var timeDiffMsecWithMeta = Math.Abs(fileToCompress.LastWriteTimeUtc.Subtract(roundRobinFileWithMeta.LastWriteTimeUtc).TotalSeconds);
-            Assert.That(timeDiffMsecWithMeta, Is.EqualTo(0).Within(5), "Round robin file size does not match the original file (.gz file with metadata)");
+            Assert.That(timeDiffMsecWithMeta, Is.Zero.Within(5), "Round robin file size does not match the original file (.gz file with metadata)");
             Console.WriteLine("File to compress, modified {0}, matches round robin file with metadata, modified {1}", fileToCompress.LastWriteTime, roundRobinFileWithMeta.LastWriteTime);
 
             if (!includedMetadata)
             {
                 var timeDiffMsecNoMeta = Math.Abs(fileToCompress.LastWriteTimeUtc.Subtract(roundRobinFileNoMeta.LastWriteTimeUtc).TotalSeconds);
-                Assert.That(timeDiffMsecNoMeta, Is.EqualTo(0).Within(5), "Round robin file size does not match the original file (.gz file without metadata");
+                Assert.That(timeDiffMsecNoMeta, Is.Zero.Within(5), "Round robin file size does not match the original file (.gz file without metadata");
                 Console.WriteLine("File to compress, modified {0}, matches round robin file without metadata, modified {1}", fileToCompress.LastWriteTime, roundRobinFileNoMeta.LastWriteTime);
             }
 
@@ -253,7 +253,7 @@ namespace PRISMTest
             {
                 // Assure that the .gz file's date matches the current time
                 var timeDiffMsecGz = Math.Abs(DateTime.UtcNow.Subtract(compressedFile.LastWriteTimeUtc).TotalSeconds);
-                Assert.That(timeDiffMsecGz, Is.EqualTo(0).Within(60), "Compressed .gz file time does not match the current time; they should be close");
+                Assert.That(timeDiffMsecGz, Is.Zero.Within(60), "Compressed .gz file time does not match the current time; they should be close");
                 Console.WriteLine("The modification time of the .gz file matches the current date/time; this is expected when including metadata: {0}", compressedFile.LastWriteTime);
             }
             else

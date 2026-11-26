@@ -101,7 +101,7 @@ namespace PRISMTest
 
             var returnCodeValue = DBToolsBase.GetReturnCode(returnParam);
 
-            Assert.That(returnCodeValue, Is.EqualTo(0), spCmd.CommandText + " Procedure did not return 0");
+            Assert.That(returnCodeValue, Is.Zero, spCmd.CommandText + " Procedure did not return 0");
 
             var rowsDisplayed = 0;
 
@@ -166,7 +166,7 @@ namespace PRISMTest
 
             var returnCode = dbTools.ExecuteSPData(spCmd, out var results);
 
-            Assert.That(returnCode, Is.EqualTo(0), spCmd.CommandText + " Procedure did not return 0");
+            Assert.That(returnCode, Is.Zero, spCmd.CommandText + " Procedure did not return 0");
 
             var rowsDisplayed = 0;
 
@@ -309,7 +309,7 @@ namespace PRISMTest
 
             var returnCode = dbTools.ExecuteSPData(spCmd, out var results, 0);
 
-            Assert.That(returnCode, Is.EqualTo(0), spCmd.CommandText + " Procedure did not return 0");
+            Assert.That(returnCode, Is.Zero, spCmd.CommandText + " Procedure did not return 0");
 
             ExamineManagerParams(results);
         }
@@ -437,11 +437,11 @@ namespace PRISMTest
                 Console.WriteLine("Error:   " + errorMessage);
             }
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
-                Assert.That(returnCode, Is.EqualTo(0), procedureNameWithSchema + " Procedure did not return 0");
-                Assert.That(returnParam.Value, Is.EqualTo(0), procedureNameWithSchema + " @Return (or _returnCode) is not 0");
-            });
+                Assert.That(returnCode, Is.Zero, procedureNameWithSchema + " Procedure did not return 0");
+                Assert.That(returnParam.Value, Is.Zero, procedureNameWithSchema + " @Return (or _returnCode) is not 0");
+            }
         }
 
         [TestCase("ProteinSeqs", "Manager_Control")]
@@ -524,11 +524,11 @@ namespace PRISMTest
                 Console.WriteLine(string.Join(", ", row));
             }
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
-                Assert.That(returnCode, Is.EqualTo(0), procedureNameWithSchema + " Procedure did not return 0");
-                Assert.That(returnParam.Value, Is.EqualTo(0), procedureNameWithSchema + " @Return (or _returnCode) is not 0");
-            });
+                Assert.That(returnCode, Is.Zero, procedureNameWithSchema + " Procedure did not return 0");
+                Assert.That(returnParam.Value, Is.Zero, procedureNameWithSchema + " @Return (or _returnCode) is not 0");
+            }
         }
 
         [TestCase("Gigasax", "dms5", "find_log_entry", false, 0)]
@@ -926,11 +926,11 @@ namespace PRISMTest
                 Console.WriteLine(string.Join(", ", row));
             }
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
-                Assert.That(returnCode, Is.EqualTo(0), procedureNameWithSchema + " Procedure did not return 0");
-                Assert.That(returnParam.Value, Is.EqualTo(0), procedureNameWithSchema + " @Return (or _returnCode) is not 0");
-            });
+                Assert.That(returnCode, Is.Zero, procedureNameWithSchema + " Procedure did not return 0");
+                Assert.That(returnParam.Value, Is.Zero, procedureNameWithSchema + " @Return (or _returnCode) is not 0");
+            }
         }
 
         private void VerifyTestPostLogEntry(IDBTools dbTools, string user, bool expectedPostSuccess, bool actualPostSuccess)
