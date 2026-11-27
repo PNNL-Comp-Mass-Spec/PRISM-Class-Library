@@ -14,7 +14,7 @@ namespace PRISMTest
     {
         // ReSharper disable CommentTypo
 
-        // Ignore Spelling: dms, dmsdev, dmswebuser, mtuser, na, Postgres, PostgreSQL, ProteinSeqs, SQL, workdir
+        // Ignore Spelling: dms, dmsdev, dmsreader, dmswebuser, mtuser, na, Phosph, Postgres, PostgreSQL, ProteinSeqs, refcursor, SQL, svc, Uncomment, workdir
 
         // ReSharper restore CommentTypo
 
@@ -131,6 +131,7 @@ namespace PRISMTest
             Console.WriteLine("Rows returned: " + results.Count);
         }
 
+        [Ignore("MTS servers have been retired")]
         [TestCase("Pogo", "MTS_Master")]
         [Category("DatabaseIntegrated")]
         public void TestGetAllPeptideDatabasesIntegrated(string server, string database)
@@ -138,6 +139,7 @@ namespace PRISMTest
             TestGetAllPeptideDatabases(server, database, "Integrated", string.Empty);
         }
 
+        [Ignore("MTS servers have been retired")]
         [TestCase("Pogo", "MTS_Master")]
         [Category("DatabaseNamedUser")]
         public void TestGetAllPeptideDatabasesNamedUser(string server, string database)

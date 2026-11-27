@@ -18,7 +18,7 @@ namespace PRISMTest
         // ReSharper disable CommentTypo
 
         // Ignore Spelling: tda, arg, args, badname, Intellisense, minint, maxint, minmaxint, mindbl, maxdbl, minmaxdbl
-        // Ignore Spelling: minintbad, maxintbad, mindblbad, maxdblbad, minmaxInt, minmaxDbl, minmax, wildcards
+        // Ignore Spelling: minintbad, maxintbad, mindblbad, maxdblbad, minmaxInt, minmaxDbl, minmax, Recurse, wildcards
 
         // ReSharper restore CommentTypo
 
@@ -1563,8 +1563,8 @@ namespace PRISMTest
             results.DblMinOnly = 25;
             results.LowerChar = "Something";
             results.BoolCheck = true;
-            results.StringArray = new[] {"S1", "S2" , "S3" , "S4" , "S5"};
-            results.IntArray = new[] {1, 2, 3, 4, 5};
+            results.StringArray = new[] { "S1", "S2", "S3", "S4", "S5" };
+            results.IntArray = new[] { 1, 2, 3, 4, 5 };
 
             var paramFileName = "exampleParams.txt";
             var paramFile = new FileInfo(paramFileName);
@@ -2283,13 +2283,13 @@ namespace PRISMTest
             var parser = new CommandLineParser<TestInherit>();
             var cOut = Console.Out;
             //var cError = Console.Error;
-            var sw = new StringWriter();
-            Console.SetOut(sw);
-            //Console.SetError(sw);
+            var writer = new StringWriter();
+            Console.SetOut(writer);
+            //Console.SetError(writer);
             var result = parser.ParseArgs(new[] { "--help" }, showHelpOnError, outputErrors);
             Console.SetOut(cOut);
             //Console.SetError(cError);
-            var output = sw.ToString();
+            var output = writer.ToString();
             Assert.That(result.Success, Is.False, "Parser did not \"fail\" when user requested the help screen");
             Console.WriteLine(output);
             using (Assert.EnterMultipleScope())
